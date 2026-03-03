@@ -1,0 +1,7 @@
+{
+  "name": "Marhoum-Abdelaziz",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
