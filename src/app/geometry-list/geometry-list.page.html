@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/geometry" text="Back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ dimension }} Shapes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="list-wrapper">
+    <div class="list-header">
+      <h1>{{ dimension }} Shapes</h1>
+      <p>Choose a shape to calculate</p>
+    </div>
+
+    <div class="shapes-grid">
+      <div *ngFor="let shape of shapes" class="shape-card" (click)="selectShape(shape)">
+        <div class="shape-icon">
+          <ion-icon [name]="shape.icon"></ion-icon>
+        </div>
+        <span>{{ shape.name }}</span>
+      </div>
+    </div>
+  </div>
+</ion-content>

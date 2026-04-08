@@ -1,0 +1,90 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/date"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Age Calculator</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <div class="calculator-wrapper">
+        <!-- Hero Header -->
+        <div class="calc-hero">
+            <h1>Age <span class="accent">Finder</span></h1>
+            <p>Discover your exact age and more fun stats</p>
+        </div>
+
+        <!-- Date Selection -->
+        <div class="selection-card">
+            <div class="card-label">Select Birth Date</div>
+            <ion-datetime presentation="date" [(ngModel)]="birthDate" class="custom-datetime"></ion-datetime>
+
+            <ion-button expand="block" (click)="calculateAge()" class="btn-calculate">
+                Calculate Age
+            </ion-button>
+        </div>
+
+        <!-- Results Section -->
+        <div *ngIf="result" class="results-container">
+
+            <!-- Main Age Display -->
+            <div class="main-age-card">
+                <div class="age-circles">
+                    <div class="circle">
+                        <span class="val">{{ result.years }}</span>
+                        <span class="unit">Years</span>
+                    </div>
+                    <div class="circle">
+                        <span class="val">{{ result.months }}</span>
+                        <span class="unit">Months</span>
+                    </div>
+                    <div class="circle">
+                        <span class="val">{{ result.days }}</span>
+                        <span class="unit">Days</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail Cards -->
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="icon-wrap bg-blue">
+                        <ion-icon name="gift-outline"></ion-icon>
+                    </div>
+                    <div class="info">
+                        <div class="label">Next Birthday</div>
+                        <div class="value">{{ result.nextBirthdayDays }} Days Left</div>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="icon-wrap bg-purple">
+                        <ion-icon name="time-outline"></ion-icon>
+                    </div>
+                    <div class="info">
+                        <div class="label">Total Days Lived</div>
+                        <div class="value">{{ result.totalDays | number }}</div>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="icon-wrap bg-indigo">
+                        <ion-icon name="person-outline"></ion-icon>
+                    </div>
+                    <div class="info">
+                        <div class="label">Zodiac Sign</div>
+                        <div class="value">{{ result.zodiac }}</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div *ngIf="!result" class="empty-state">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <p>Pick your birthday above to see results</p>
+        </div>
+
+    </div>
+</ion-content>

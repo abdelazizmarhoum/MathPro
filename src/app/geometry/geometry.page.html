@@ -1,0 +1,19 @@
+<ion-content [fullscreen]="true">
+  <div class="geo-wrapper">
+    <div class="geo-header">
+      <h1>Geometry</h1>
+      <p>Select a category to get started</p>
+    </div>
+
+    <div class="dimension-cards">
+      <div *ngFor="let dim of dimensions" class="dim-card" [style.background]="dim.gradient" (click)="select(dim)">
+        <div class="dim-icon">
+          <ion-icon [icon]="dim.icon"></ion-icon>
+        </div>
+        <h2>{{ dim.label }}</h2>
+        <p>{{ dim.subtitle }}</p>
+        <div class="arrow">→</div>
+      </div>
+    </div>
+  </div>
+</ion-content>

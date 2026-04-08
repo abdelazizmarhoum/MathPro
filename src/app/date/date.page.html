@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/home"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Date & Time</ion-title>
+    </ion-toolbar>
+
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <div class="date-wrapper">
+        <!-- Hero Section -->
+        <div class="dashboard-hero">
+            <div class="hero-content">
+                <h1>Date & Time <span class="accent">Suite</span></h1>
+                <p>Master your schedule and track important milestones</p>
+            </div>
+            <div class="hero-bg-shapes">
+                <div class="shape s1"></div>
+                <div class="shape s2"></div>
+            </div>
+        </div>
+
+        <!-- Tool Categories -->
+        <div class="tools-grid">
+            <div *ngFor="let tool of tools" class="tool-card" (click)="navigate(tool.route)">
+                <div class="card-left">
+                    <div class="icon-box" [style.background-color]="tool.color + '15'">
+                        <ion-icon [icon]="tool.icon" [style.color]="tool.color"></ion-icon>
+                    </div>
+                    <div class="card-info">
+                        <h3>{{ tool.name }}</h3>
+                        <p>{{ tool.description }}</p>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Tips / Footer -->
+        <div class="info-footer">
+            <div class="tip-card">
+                <div class="tip-label">Did you know?</div>
+                <p>Leap years occur every 4 years to keep our calendar in alignment with Earth's revolutions around the
+                    Sun.</p>
+            </div>
+        </div>
+    </div>
+</ion-content>

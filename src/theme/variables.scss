@@ -1,2 +1,40 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// App Color Palette – single unified indigo/violet
+:root {
+    --app-primary: #667eea;
+    --app-primary-dark: #4c63d2;
+    --app-primary-light: #8fa3f5;
+    --app-bg: #f5f7ff;
+    --app-surface: #ffffff;
+    --app-surface-2: #eef0fb;
+    --app-text: #1a1a2e;
+    --app-text-2: #555577;
+    --app-text-muted: #9999bb;
+    --app-border: rgba(102, 126, 234, 0.15);
+    --app-shadow: rgba(102, 126, 234, 0.12);
+
+    // Ionic overrides
+    --ion-background-color: var(--app-bg);
+    --ion-text-color: var(--app-text);
+    --ion-color-primary: var(--app-primary);
+    --ion-color-primary-shade: var(--app-primary-dark);
+    --ion-color-primary-tint: var(--app-primary-light);
+    --ion-toolbar-background: var(--app-surface);
+    --ion-item-background: var(--app-surface);
+}
+
+body.dark {
+    --app-bg: #0d0d1a;
+    --app-surface: #1a1a2e;
+    --app-surface-2: #222240;
+    --app-text: #e8e8ff;
+    --app-text-2: #9999cc;
+    --app-text-muted: #555577;
+    --app-border: rgba(102, 126, 234, 0.2);
+    --app-shadow: rgba(0, 0, 0, 0.4);
+
+    --ion-background-color: var(--app-bg);
+    --ion-text-color: var(--app-text);
+    --ion-toolbar-background: var(--app-surface);
+    --ion-item-background: var(--app-surface);
+    --ion-card-background: var(--app-surface);
+}

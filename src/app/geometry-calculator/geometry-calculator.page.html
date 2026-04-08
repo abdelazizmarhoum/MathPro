@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/geometry-list?dimension=' + dimension" text="Back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ shapeName }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="calc-wrapper" *ngIf="config; else noShape">
+
+    <!-- Shape Hero Banner -->
+    <div class="shape-banner">
+      <div class="shape-dimension-badge">{{ dimension }}</div>
+      <h1>{{ shapeName }}</h1>
+    </div>
+
+    <!-- Inputs -->
+    <div class="section-title">Enter Measurements</div>
+    <div class="inputs-card">
+      <div *ngFor="let field of config.fields" class="input-group">
+        <label>{{ field.label }}</label>
+        <div class="input-row">
+          <ion-input type="number" [(ngModel)]="inputs[field.key]" [placeholder]="field.placeholder"
+            inputmode="decimal"></ion-input>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-row">
+      <button class="btn-calculate" (click)="calculate()">
+        <ion-icon name="calculator-outline"></ion-icon>
+        Calculate
+      </button>
+      <button class="btn-reset" (click)="reset()" *ngIf="calculated">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div class="results-card" *ngIf="calculated">
+      <div class="section-title">Results</div>
+      <div *ngFor="let res of results" class="result-row">
+        <span class="result-label">{{ res.label }}</span>
+        <span class="result-value">{{ formatNumber(res.value) }}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <ng-template #noShape>
+    <div class="not-found">Shape not found.</div>
+  </ng-template>
+</ion-content>

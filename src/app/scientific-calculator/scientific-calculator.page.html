@@ -1,0 +1,93 @@
+<ion-content [fullscreen]="true">
+  <div class="calculator-wrapper">
+    <div class="calc-header">
+      <h1>Scientific</h1>
+    </div>
+
+    <div class="display-container">
+      <div class="display-content">
+        <div class="main-display">{{ expression || '0' }}</div>
+      </div>
+    </div>
+
+    <div class="buttons-container">
+      <ion-grid>
+        <!-- Scientific Row 1: Inverse Trig -->
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('asin')">sin⁻¹</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('acos')">cos⁻¹</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('atan')">tan⁻¹</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append('π')">π</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append('e')">e</ion-button></ion-col>
+        </ion-row>
+
+        <!-- Scientific Row 2: Trig -->
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('sin')">sin</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('cos')">cos</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('tan')">tan</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append('τ')">τ</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append('φ')">φ</ion-button></ion-col>
+        </ion-row>
+
+        <!-- Scientific Row 3: Hyperbolic -->
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('sinh')">sinh</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('cosh')">cosh</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('tanh')">tanh</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('exp')">exp</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('abs')">abs</ion-button></ion-col>
+        </ion-row>
+
+        <!-- Scientific Row 4: Logs & Pow -->
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('log')">log</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('ln')">ln</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append('!')">x!</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append('^')">xʸ</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="appendFunction('sqrt')">√</ion-button></ion-col>
+        </ion-row>
+
+        <!-- Scientific Row 5: Brackets & Utils -->
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append('(')">(</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append(')')">)</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-sci" (click)="append('^2')">x²</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-util" (click)="clear()">AC</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-util" (click)="delete()">DEL</ion-button></ion-col>
+        </ion-row>
+
+        <!-- Numbers and Basic Ops -->
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('7')">7</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('8')">8</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('9')">9</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-op" (click)="append('/')">÷</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-op" (click)="append('*')">×</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('4')">4</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('5')">5</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('6')">6</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-op" (click)="append('-')">−</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-op" (click)="append('+')">+</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('1')">1</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('2')">2</ion-button></ion-col>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('3')">3</ion-button></ion-col>
+          <ion-col size="4.8"><ion-button class="btn-equal" (click)="calculate()">=</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="2.4"><ion-button class="btn-num" (click)="append('.')">.</ion-button></ion-col>
+          <ion-col size="4.8"><ion-button class="btn-num" (click)="append('0')">0</ion-button></ion-col>
+          <ion-col size="4.8"></ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+  </div>
+</ion-content>

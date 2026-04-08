@@ -1,0 +1,55 @@
+<ion-content [fullscreen]="true">
+  <div class="calculator-wrapper">
+    <!-- Header with Title -->
+    <div class="calc-header">
+      <h1>Calculator</h1>
+    </div>
+
+    <!-- Display Area -->
+    <div class="display-container">
+      <div class="display-content">
+        <div class="main-display">{{ expression || '0' }}</div>
+      </div>
+    </div>
+
+
+    <!-- Buttons Grid -->
+    <div class="buttons-container">
+      <ion-grid>
+        <ion-row>
+          <ion-col size="3"><ion-button class="btn-util" (click)="clear()">AC</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-util" (click)="delete()">DEL</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-util" (click)="setOperator('%')">%</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-op" (click)="setOperator('/')">÷</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('7')">7</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('8')">8</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('9')">9</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-op" (click)="setOperator('*')">×</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('4')">4</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('5')">5</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('6')">6</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-op" (click)="setOperator('-')">−</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('1')">1</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('2')">2</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('3')">3</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-op" (click)="setOperator('+')">+</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="6"><ion-button class="btn-num btn-zero" (click)="appendNumber('0')">0</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-num" (click)="appendNumber('.')">.</ion-button></ion-col>
+          <ion-col size="3"><ion-button class="btn-equal" (click)="calculate()">=</ion-button></ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </div>
+</ion-content>

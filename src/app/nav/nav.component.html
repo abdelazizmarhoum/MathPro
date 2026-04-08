@@ -1,0 +1,29 @@
+<div class="nav-container">
+  <ion-tab-bar slot="bottom" class="floating-nav">
+    <ion-tab-button [routerLink]="['/' + navItems[0].tab]" routerLinkActive="tab-selected"
+      [routerLinkActiveOptions]="{exact: true}">
+      <ion-icon [icon]="navItems[0].icon"></ion-icon>
+      <ion-label>{{ navItems[0].label }}</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button [routerLink]="['/' + navItems[1].tab]" routerLinkActive="tab-selected">
+      <ion-icon [icon]="navItems[1].icon"></ion-icon>
+      <ion-label>{{ navItems[1].label }}</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button [routerLink]="['/' + navItems[2].tab]" routerLinkActive="tab-selected">
+      <ion-icon [icon]="navItems[2].icon"></ion-icon>
+      <ion-label>{{ navItems[2].label }}</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button [routerLink]="['/' + navItems[3].tab]" routerLinkActive="tab-selected">
+      <ion-icon [icon]="navItems[3].icon"></ion-icon>
+      <ion-label>{{ navItems[3].label }}</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button [routerLink]="['/' + navItems[4].tab]" routerLinkActive="tab-selected">
+      <ion-icon [icon]="navItems[4].icon"></ion-icon>
+      <ion-label>{{ navItems[4].label }}</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</div>

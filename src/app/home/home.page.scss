@@ -1,27 +1,218 @@
-#container {
+ion-content {
+  --background: var(--app-bg);
+}
+
+.home-wrapper {
+  padding: 0 0 120px;
+}
+
+/* ── Hero ─────────────────────────── */
+.hero {
+  background: var(--app-primary);
+  padding: 60px 24px 36px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -70px;
+    right: -70px;
+    width: 220px;
+    height: 220px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -30px;
+    width: 180px;
+    height: 180px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+  }
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  letter-spacing: 0.5px;
+}
+
+.theme-icon-btn {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.hero-title {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 10px;
+  line-height: 1.18;
+  letter-spacing: -0.8px;
+  position: relative;
+  z-index: 1;
+}
+
+.accent-text {
+  color: rgba(255, 255, 255, 0.75);
+  font-style: italic;
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 28px;
+  line-height: 1.55;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Stats ─────────────────────────── */
+.stats-row {
+  display: flex;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-chip {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  .stat-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* ── Section Header ─────────────────── */
+.section-header {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--app-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 28px 24px 12px;
+}
+
+/* ── Tool Cards ─────────────────────── */
+.tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.tool-card {
+  background: var(--app-surface);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px var(--app-shadow);
+  border: 1px solid var(--app-border);
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.tool-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--app-surface-2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 24px;
+    color: var(--app-primary);
+  }
+}
+
+.tool-info {
+  flex: 1;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--app-text);
+    margin: 0 0 3px;
+  }
+
+  p {
+    font-size: 12px;
+    color: var(--app-text-muted);
+    margin: 0;
+  }
+}
+
+.tool-arrow {
+  font-size: 18px;
+  color: var(--app-text-muted);
+  flex-shrink: 0;
+}
+
+/* ── Footer ─────────────────────────── */
+.home-footer {
+  padding: 36px 24px 0;
   text-align: center;
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
+  p {
+    font-size: 11px;
+    color: var(--app-text-muted);
+    font-weight: 500;
+  }
 }

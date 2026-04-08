@@ -1,0 +1,16 @@
+{
+  "assets": {
+    "icon": {
+      "ios": {
+        "sources": [
+          "src/assets/logo-only.png"
+        ]
+      },
+      "android": {
+        "sources": [
+          "src/assets/logo-only.png"
+        ]
+      }
+    }
+  }
+}

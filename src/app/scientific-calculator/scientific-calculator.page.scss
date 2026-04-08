@@ -1,0 +1,104 @@
+ion-content {
+    --background: var(--app-bg);
+}
+
+.calculator-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    padding-bottom: 85px;
+}
+
+.calc-header {
+    margin-bottom: 10px;
+
+    h1 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--app-text);
+        margin: 0;
+    }
+}
+
+.display-container {
+    flex: 0 0 100px;
+    background: var(--app-surface);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin-bottom: 15px;
+    padding: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    box-shadow: 0 8px 25px var(--app-shadow);
+    border: 1px solid var(--app-border);
+
+    .display-content {
+        text-align: right;
+        width: 100%;
+
+        .main-display {
+            font-size: 24px;
+            font-weight: 300;
+            color: var(--app-text);
+            word-break: break-all;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+    }
+}
+
+.buttons-container {
+    flex: 1;
+
+    ion-grid {
+        padding: 0;
+    }
+
+    ion-col {
+        padding: 2px;
+    }
+
+    ion-button {
+        --border-radius: 12px;
+        --box-shadow: 0 2px 6px var(--app-shadow);
+        height: 48px;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0;
+        width: 100%;
+        text-transform: none;
+
+        &::part(native) {
+            padding: 0;
+        }
+    }
+
+    .btn-num {
+        --background: var(--app-surface);
+        --color: var(--app-text);
+    }
+
+    .btn-op {
+        --background: var(--app-surface-2);
+        --color: var(--app-primary);
+    }
+
+    .btn-sci {
+        --background: var(--app-surface-2);
+        --color: var(--app-primary-light);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .btn-util {
+        --background: var(--app-surface-2);
+        --color: #eb445a;
+    }
+
+    .btn-equal {
+        --background: var(--app-primary);
+        --color: #ffffff;
+    }
+}

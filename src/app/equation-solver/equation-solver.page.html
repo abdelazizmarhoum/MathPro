@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-title>Equation Solver</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <div class="solver-wrapper">
+
+        <!-- Hero -->
+        <div class="solver-hero">
+            <h1>Equation <span class="accent">Solver</span></h1>
+            <p>Type any equation and get a step-by-step solution</p>
+        </div>
+
+        <!-- Input Card -->
+        <div class="input-card">
+            <div class="input-label">Enter your equation</div>
+            <div class="eq-input-row" [class.has-value]="equationInput">
+                <ion-input [(ngModel)]="equationInput" placeholder="e.g. x² - 5x + 6 = 0" class="eq-input"
+                    (keyup.enter)="solve()" [clearInput]="true"></ion-input>
+            </div>
+            <div class="examples-row">
+                <span class="examples-label">Try:</span>
+                <button *ngFor="let ex of examples" class="example-chip" (click)="useExample(ex)">{{ ex }}</button>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-row">
+            <button class="btn-solve" (click)="solve()">
+                <ion-icon name="flash-outline"></ion-icon>
+                Solve Step by Step
+            </button>
+            <button class="btn-reset" (click)="reset()" *ngIf="solved">
+                <ion-icon name="refresh-outline"></ion-icon>
+            </button>
+        </div>
+
+        <!-- Error -->
+        <div class="error-card" *ngIf="result?.error">
+            <span>⚠️ {{ result?.error }}</span>
+        </div>
+
+        <!-- Results -->
+        <div *ngIf="solved && !result?.error">
+
+            <!-- Type Badge + Roots -->
+            <div class="result-header">
+                <div class="type-badge">{{ result?.type }}</div>
+                <div class="roots-row">
+                    <div *ngFor="let root of result?.roots" class="root-chip">{{ root }}</div>
+                </div>
+            </div>
+
+            <!-- Steps -->
+            <div class="steps-label">Step-by-Step Solution</div>
+            <div class="steps-list">
+                <div *ngFor="let step of result?.steps; let i = index" class="step-card">
+                    <div class="step-number">{{ i + 1 }}</div>
+                    <div class="step-body">
+                        <div class="step-title">{{ step.title }}</div>
+                        <div class="step-math">{{ step.math }}</div>
+                        <div class="step-explanation">{{ step.explanation }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</ion-content>

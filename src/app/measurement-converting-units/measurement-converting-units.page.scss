@@ -1,0 +1,199 @@
+ion-content {
+    --background: var(--app-bg);
+}
+
+.converter-wrapper {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-bottom: 90px;
+}
+
+.conv-header {
+    margin-bottom: 25px;
+
+    h1 {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--app-text);
+        margin: 0;
+    }
+
+    p {
+        color: var(--app-text-muted);
+        margin: 5px 0 0;
+        font-size: 14px;
+    }
+}
+
+.category-scroll {
+    display: flex;
+    overflow-x: auto;
+    padding: 5px 5px 25px;
+    gap: 15px;
+    margin: 0 -20px;
+    padding-left: 20px;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.category-card {
+    flex: 0 0 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    .icon-circle {
+        width: 65px;
+        height: 65px;
+        background: var(--app-surface);
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 15px var(--app-shadow);
+        border: 1px solid var(--app-border);
+
+        ion-icon {
+            font-size: 26px;
+            color: var(--app-primary);
+        }
+    }
+
+    span {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--app-text-2);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    &.active {
+        .icon-circle {
+            background: var(--app-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(102, 126, 234, 0.35);
+            border-color: var(--app-primary);
+
+            ion-icon {
+                color: #ffffff;
+            }
+        }
+
+        span {
+            color: var(--app-primary);
+        }
+    }
+}
+
+.conversion-card {
+    background: var(--app-surface);
+    backdrop-filter: blur(25px);
+    border-radius: 35px;
+    padding: 30px 20px;
+    box-shadow: 0 15px 40px var(--app-shadow);
+    border: 1px solid var(--app-border);
+    margin-bottom: 25px;
+}
+
+.unit-block {
+    ion-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--app-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
+        padding-left: 5px;
+    }
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    background: var(--app-surface-2);
+    border-radius: 22px;
+    padding: 5px 20px;
+    height: 65px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+
+    &:focus-within {
+        background: var(--app-surface);
+        border-color: var(--app-primary);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    ion-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 22px;
+        font-weight: 700;
+        --padding-start: 0;
+        color: var(--app-text);
+    }
+
+    ion-select {
+        color: var(--app-primary);
+        font-weight: 800;
+        font-size: 14px;
+        min-width: 80px;
+        margin-left: 10px;
+        text-align: right;
+
+        &::part(placeholder),
+        &::part(text) {
+            flex: 1 0 auto;
+            justify-content: flex-end;
+        }
+
+        &::part(icon) {
+            margin-left: 4px;
+        }
+    }
+}
+
+.swap-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    gap: 20px;
+
+    .line {
+        flex: 1;
+        height: 1px;
+        background: var(--app-border);
+    }
+
+    .swap-icon {
+        background: var(--app-surface);
+        padding: 10px;
+        border-radius: 50%;
+        box-shadow: 0 4px 10px var(--app-shadow);
+        display: flex;
+
+        ion-icon {
+            font-size: 22px;
+            color: var(--app-primary);
+        }
+    }
+}
+
+.info-footer {
+    text-align: center;
+    margin-top: auto;
+
+    p {
+        font-size: 12px;
+        color: var(--app-text-muted);
+        font-weight: 500;
+    }
+}

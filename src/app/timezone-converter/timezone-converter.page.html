@@ -1,0 +1,108 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/date"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Timezone Converter</ion-title>
+    </ion-toolbar>
+
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <div class="converter-wrapper">
+        <!-- Hero Header -->
+        <div class="conv-hero">
+            <h1>Global <span class="accent">Clock</span></h1>
+            <p>Synchronize time across the world instantly</p>
+        </div>
+
+        <!-- Time Selection -->
+        <div class="selection-card">
+            <div class="card-label">Set Reference Time</div>
+            <div class="dt-container">
+                <ion-datetime presentation="time-date" [(ngModel)]="selectedTime" class="custom-dt"></ion-datetime>
+            </div>
+        </div>
+
+        <!-- Search & List -->
+        <div class="list-section">
+            <div class="search-wrap">
+                <ion-searchbar placeholder="Search City or Zone" [(ngModel)]="searchQuery" (ionInput)="onSearch()"
+                    mode="ios" class="custom-search"></ion-searchbar>
+            </div>
+
+            <div class="timezone-list">
+                <div *ngFor="let tz of filteredTimezones" class="tz-card" (click)="selectTimezone(tz)">
+                    <div class="tz-info">
+                        <span class="region" *ngIf="tz.region">{{ tz.region }}</span>
+                        <span class="city">{{ tz.name }}</span>
+                        <span class="offset">{{ tz.offset }}</span>
+                    </div>
+                    <div class="tz-time-box">
+                        <span class="time">{{ getConvertedTime(tz.tzName) }}</span>
+                        <span class="date">{{ getConvertedDate(tz.tzName) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty Results -->
+        <div *ngIf="filteredTimezones.length === 0" class="empty-state">
+            <ion-icon name="search-outline"></ion-icon>
+            <p>No timezones found for "{{ searchQuery }}"</p>
+        </div>
+
+    </div>
+
+    <!-- Detailed View Modal -->
+    <ion-modal [isOpen]="isModalOpen" (didDismiss)="isModalOpen = false" [initialBreakpoint]="0.5"
+        [breakpoints]="[0, 0.5, 0.8]">
+        <ng-template>
+            <ion-header>
+                <ion-toolbar>
+                    <ion-title>Timezone Details</ion-title>
+                    <ion-buttons slot="end">
+                        <ion-button (click)="isModalOpen = false">
+                            <ion-icon name="close-outline"></ion-icon>
+                        </ion-button>
+                    </ion-buttons>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding modal-content">
+                <div class="detail-container" *ngIf="selectedTz">
+                    <div class="detail-hero">
+                        <div class="big-time">{{ getConvertedTime(selectedTz.tzName) }}</div>
+                        <div class="big-date">{{ selectedTz.day }}, {{ getConvertedDate(selectedTz.tzName) }}</div>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Location</label>
+                            <div class="val">{{ selectedTz.name }}, {{ selectedTz.region }}</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Full Timezone Name</label>
+                            <div class="val">{{ selectedTz.fullName }}</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>UTC Offset</label>
+                            <div class="val">{{ selectedTz.offset }}</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Relative to you</label>
+                            <div class="val highlight">{{ selectedTz.relativeTime }}</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>IANA Identifier</label>
+                            <div class="val mono">{{ selectedTz.tzName }}</div>
+                        </div>
+                    </div>
+                </div>
+            </ion-content>
+        </ng-template>
+    </ion-modal>
+</ion-content>

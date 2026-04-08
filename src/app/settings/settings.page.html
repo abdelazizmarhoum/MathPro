@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="settings-wrapper">
+
+    <!-- Appearance -->
+    <div class="section-label">Appearance</div>
+    <ion-list class="settings-list">
+      <ion-item lines="none">
+        <ion-icon slot="start" [name]="isDark ? 'moon-outline' : 'sunny-outline'" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>Dark Mode</h3>
+          <p>{{ isDark ? 'Currently dark' : 'Currently light' }}</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="isDark" (ionChange)="onThemeChange($event)" color="primary"></ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <!-- About -->
+    <div class="section-label">About</div>
+    <ion-list class="settings-list">
+      <ion-item lines="none">
+        <ion-icon slot="start" name="color-palette-outline" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>Theme</h3>
+        </ion-label>
+        <ion-note slot="end">Indigo</ion-note>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-icon slot="start" name="information-circle-outline" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>App</h3>
+        </ion-label>
+        <ion-note slot="end">MathKit Pro</ion-note>
+      </ion-item>
+    </ion-list>
+
+  </div>
+</ion-content>

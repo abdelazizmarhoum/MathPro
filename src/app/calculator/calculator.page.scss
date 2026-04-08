@@ -1,0 +1,111 @@
+ion-content {
+    --background: var(--app-bg);
+}
+
+.calculator-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px;
+    padding-bottom: 100px;
+}
+
+.calc-header {
+    margin-bottom: 20px;
+
+    h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--app-text);
+        margin: 0;
+    }
+}
+
+.display-container {
+    flex: 0 0 150px;
+    background: var(--app-surface);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    margin-bottom: 25px;
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    box-shadow: 0 10px 25px var(--app-shadow);
+    border: 1px solid var(--app-border);
+
+    .display-content {
+        text-align: right;
+
+        .operator-indicator {
+            font-size: 18px;
+            color: var(--app-primary);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .main-display {
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--app-text);
+            word-break: break-all;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+    }
+}
+
+.buttons-container {
+    flex: 1;
+
+    ion-grid {
+        padding: 0;
+    }
+
+    ion-col {
+        padding: 6px;
+    }
+
+    ion-button {
+        --border-radius: 20px;
+        --box-shadow: 0 4px 10px var(--app-shadow);
+        height: 70px;
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0;
+        width: 100%;
+
+        &::part(native) {
+            padding: 0;
+        }
+    }
+
+    .btn-num {
+        --background: var(--app-surface);
+        --color: var(--app-text);
+        --background-activated: var(--app-surface-2);
+    }
+
+    .btn-op {
+        --background: var(--app-surface-2);
+        --color: var(--app-primary);
+        --background-activated: var(--app-border);
+    }
+
+    .btn-util {
+        --background: var(--app-surface-2);
+        --color: #eb445a;
+        --background-activated: var(--app-border);
+    }
+
+    .btn-equal {
+        --background: var(--app-primary);
+        --color: #ffffff;
+        --background-activated: var(--app-primary-dark);
+    }
+
+    .btn-zero {
+        --border-radius: 20px;
+    }
+}

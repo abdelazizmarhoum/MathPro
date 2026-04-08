@@ -1,0 +1,95 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Number Converter</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="converter-wrapper">
+    <!-- Premium Input Section -->
+    <div class="hero-section">
+      <div class="header-content">
+        <h1>Transform Numbers</h1>
+        <p>Convert value to words, bases, and more</p>
+      </div>
+
+      <div class="premium-input-container">
+        <div class="input-label-row">
+          <span class="l">Input Number</span>
+          <span class="r" *ngIf="inputNumber">Numeric Value</span>
+        </div>
+        <div class="input-glow-wrap">
+          <ion-input type="number" [(ngModel)]="inputNumber" (ionInput)="onInputChange()" placeholder="0"
+            class="main-input" [clearInput]="true"></ion-input>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="inputNumber !== null" class="results-container">
+
+      <!-- Single Column Results List -->
+      <div class="results-list">
+
+        <!-- Words -->
+        <div class="result-tile">
+          <div class="tile-label">English Words</div>
+          <div class="tile-value large">{{ results.words }}</div>
+        </div>
+
+        <!-- Binary -->
+        <div class="result-tile">
+          <div class="tile-label">Binary Representation</div>
+          <div class="tile-value mono">{{ results.binary }}</div>
+        </div>
+
+        <!-- Roman -->
+        <div class="result-tile">
+          <div class="tile-label">Roman Numeral</div>
+          <div class="tile-value">{{ results.roman }}</div>
+        </div>
+
+        <!-- Hex -->
+        <div class="result-tile">
+          <div class="tile-label">Hexadecimal (Base 16)</div>
+          <div class="tile-value mono">{{ results.hex }}</div>
+        </div>
+
+        <!-- Octal -->
+        <div class="result-tile">
+          <div class="tile-label">Octal (Base 8)</div>
+          <div class="tile-value mono">{{ results.octal }}</div>
+        </div>
+
+        <!-- Notation -->
+        <div class="result-tile">
+          <div class="tile-label">Scientific Notation</div>
+          <div class="tile-value mono">{{ results.notation }}</div>
+        </div>
+
+      </div>
+
+      <!-- Place Value Breakdown -->
+      <div class="section-divider">
+        <span>Place Value Breakdown</span>
+      </div>
+
+      <div class="breakdown-container">
+        <div *ngFor="let item of results.breakdown" class="breakdown-row">
+          <div class="b-place">{{ item.place }}</div>
+          <div class="b-dots"></div>
+          <div class="b-value">{{ item.value }}</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="inputNumber === null" class="empty-state">
+      <div class="empty-icon-wrap">
+        <ion-icon name="list-outline"></ion-icon>
+      </div>
+      <p>Enter a number above to start converting</p>
+    </div>
+
+  </div>
+</ion-content>

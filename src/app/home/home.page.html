@@ -1,20 +1,45 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" [scrollY]="true">
+  <div class="home-wrapper">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <!-- Hero Header -->
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-badge">MathKit Pro</div>
+        <div class="theme-icon-btn" (click)="navigate('/settings')">
+          <ion-icon name="settings-outline"></ion-icon>
+        </div>
+      </div>
+      <h1 class="hero-title">Your Smart<br><span class="accent-text">Math Toolkit</span></h1>
+      <p class="hero-sub">Calculate, convert, and explore shapes — all in one place.</p>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+      <!-- Quick Stats -->
+      <div class="stats-row">
+        <div *ngFor="let s of stats" class="stat-chip">
+          <span class="stat-value">{{ s.value }}</span>
+          <span class="stat-label">{{ s.label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools Section -->
+    <div class="section-header">Tools</div>
+    <div class="tools-list">
+      <div *ngFor="let tool of tools; let i = index" class="tool-card" (click)="navigate(tool.route)">
+        <div class="tool-icon">
+          <ion-icon [icon]="tool.icon"></ion-icon>
+        </div>
+        <div class="tool-info">
+          <h3>{{ tool.name }}</h3>
+          <p>{{ tool.description }}</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="tool-arrow"></ion-icon>
+      </div>
+    </div>
+
+    <div class="home-footer">
+      <p>MathKit Pro · Powered by Ionic</p>
+      <p>Created by Marhoum Abdelaziz</p>
+    </div>
+
   </div>
 </ion-content>

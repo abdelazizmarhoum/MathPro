@@ -1,0 +1,245 @@
+.converter-wrapper {
+    padding-bottom: 120px;
+}
+
+/* ── Hero ─────────────────────────── */
+.conv-hero {
+    background: var(--app-primary);
+    padding: 40px 24px 60px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+
+    h1 {
+        color: #fff;
+        font-size: 30px;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.5px;
+
+        .accent {
+            color: rgba(255, 255, 255, 0.6);
+        }
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+        margin: 5px 0 0;
+    }
+}
+
+/* ── Selection Card ────────────────── */
+.selection-card {
+    margin: -40px 20px 24px;
+    background: var(--app-surface);
+    border-radius: 30px;
+    padding: 24px;
+    border: 1px solid var(--app-border);
+    box-shadow: 0 15px 40px var(--app-shadow);
+
+    .card-label {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--app-text-muted);
+        letter-spacing: 1.5px;
+        margin-bottom: 16px;
+        text-align: center;
+    }
+}
+
+.dt-container {
+    background: var(--app-surface-2);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.custom-dt {
+    --background: transparent;
+    width: 100%;
+}
+
+/* ── List Section ──────────────────── */
+.list-section {
+    padding: 0 20px;
+}
+
+.search-wrap {
+    margin-bottom: 20px;
+}
+
+.custom-search {
+    --background: var(--app-surface);
+    --border-radius: 18px;
+    --box-shadow: 0 5px 15px var(--app-shadow);
+    padding: 0;
+}
+
+.timezone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tz-card {
+    background: var(--app-surface);
+    border-radius: 24px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--app-border);
+    box-shadow: 0 4px 15px var(--app-shadow);
+    transition: transform 0.2s ease;
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    .tz-info {
+        display: flex;
+        flex-direction: column;
+
+        .region {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--app-text-muted);
+            margin-bottom: 2px;
+            opacity: 0.7;
+        }
+
+        .city {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--app-text);
+        }
+
+        .offset {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--app-text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+    }
+
+    .tz-time-box {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+
+        .time {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--app-primary);
+        }
+
+        .date {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--app-text-muted);
+        }
+    }
+}
+
+/* ── Empty State ──────────────────── */
+.empty-state {
+    padding: 60px 40px;
+    text-align: center;
+    opacity: 0.4;
+
+    ion-icon {
+        font-size: 50px;
+        color: var(--app-text-muted);
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--app-text-muted);
+    }
+}
+
+/* ── Modal Styles ───────────────────── */
+.detail-container {
+    padding: 10px 0;
+}
+
+.detail-hero {
+    text-align: center;
+    background: var(--app-surface-2);
+    padding: 30px 20px;
+    border-radius: 28px;
+    margin-bottom: 24px;
+    border: 1px solid var(--app-border);
+
+    .big-time {
+        font-size: 48px;
+        font-weight: 900;
+        color: var(--app-primary);
+        letter-spacing: -1px;
+    }
+
+    .big-date {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--app-text-muted);
+        margin-top: 5px;
+    }
+}
+
+.detail-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-item {
+    label {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--app-text-muted);
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+    }
+
+    .val {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--app-text);
+
+        &.highlight {
+            color: var(--app-primary);
+            font-weight: 800;
+        }
+
+        &.mono {
+            font-family: monospace;
+            background: var(--app-surface-2);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+    }
+}
+
+/* Dark Mode */
+body.dark {
+    .tz-card {
+        background: #16171d;
+    }
+
+    .custom-search {
+        --box-shadow: none;
+        border: 1px solid var(--app-border);
+    }
+
+    ion-modal {
+        --background: #11111a;
+    }
+}

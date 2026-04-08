@@ -1,0 +1,100 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/date"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Date Calculator</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <div class="calculator-wrapper">
+        <!-- Hero Header -->
+        <div class="calc-hero">
+            <h1>Date <span class="accent">Math</span></h1>
+            <p>Calculate differences or add time to any date</p>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mode-selector">
+            <ion-segment [(ngModel)]="mode" mode="ios">
+                <ion-segment-button value="diff">
+                    <ion-label>Difference</ion-label>
+                </ion-segment-button>
+                <ion-segment-button value="math">
+                    <ion-label>Add/Subtract</ion-label>
+                </ion-segment-button>
+            </ion-segment>
+        </div>
+
+        <!-- DIFFERENCE MODE -->
+        <div *ngIf="mode === 'diff'" class="content-section">
+            <div class="selection-card">
+                <div class="date-input-group">
+                    <div class="label">Start Date</div>
+                    <ion-datetime presentation="date" [(ngModel)]="startDate" class="compact-dt"></ion-datetime>
+                </div>
+                <div class="date-input-group">
+                    <div class="label">End Date</div>
+                    <ion-datetime presentation="date" [(ngModel)]="endDate" class="compact-dt"></ion-datetime>
+                </div>
+                <ion-button expand="block" (click)='calculateDiff()' class="btn-primary">Calculate
+                    Difference</ion-button>
+            </div>
+
+            <div *ngIf="diffResult" class="result-card animated">
+                <div class="result-header">Difference Is</div>
+                <div class="main-diff">
+                    <div class="unit"><span>{{ diffResult.y }}</span>Years</div>
+                    <div class="unit"><span>{{ diffResult.m }}</span>Months</div>
+                    <div class="unit"><span>{{ diffResult.d }}</span>Days</div>
+                </div>
+                <div class="total-days">Total: {{ diffResult.totalDays | number }} Days</div>
+            </div>
+        </div>
+
+        <!-- MATH MODE -->
+        <div *ngIf="mode === 'math'" class="content-section">
+            <div class="selection-card">
+                <div class="date-input-group">
+                    <div class="label">Base Date</div>
+                    <ion-datetime presentation="date" [(ngModel)]="baseDate" class="compact-dt"></ion-datetime>
+                </div>
+
+                <div class="math-controls">
+                    <div class="op-toggle">
+                        <button [class.active]="mathOperation === 'add'" (click)="mathOperation = 'add'">
+                            <ion-icon name="add-outline"></ion-icon> Add
+                        </button>
+                        <button [class.active]="mathOperation === 'sub'" (click)="mathOperation = 'sub'">
+                            <ion-icon name="remove-outline"></ion-icon> Subtract
+                        </button>
+                    </div>
+
+                    <div class="inputs-row">
+                        <div class="num-box">
+                            <label>Years</label>
+                            <input type="number" [(ngModel)]="years" min="0">
+                        </div>
+                        <div class="num-box">
+                            <label>Months</label>
+                            <input type="number" [(ngModel)]="months" min="0">
+                        </div>
+                        <div class="num-box">
+                            <label>Days</label>
+                            <input type="number" [(ngModel)]="days" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <ion-button expand="block" (click)='calculateMath()' class="btn-primary">Calculate New Date</ion-button>
+            </div>
+
+            <div *ngIf="mathResult" class="result-card animated">
+                <div class="result-header">Resulting Date</div>
+                <div class="formatted-date">{{ mathResult | date:'fullDate' }}</div>
+            </div>
+        </div>
+
+    </div>
+</ion-content>

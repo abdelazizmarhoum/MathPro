@@ -1,0 +1,65 @@
+<ion-content [fullscreen]="true">
+  <div class="converter-wrapper">
+    <div class="conv-header">
+      <h1>Unit Converter</h1>
+      <p>Convert everything with ease</p>
+    </div>
+
+    <!-- Category Selector -->
+    <div class="category-scroll">
+      <div *ngFor="let cat of categories" class="category-card" [class.active]="selectedCategory.id === cat.id"
+        (click)="onCategoryChange(cat)">
+        <div class="icon-circle">
+          <ion-icon [icon]="cat.icon"></ion-icon>
+        </div>
+        <span>{{ cat.name }}</span>
+      </div>
+    </div>
+
+    <!-- Conversion Card -->
+    <div class="conversion-card">
+      <div class="input-section">
+        <!-- From Section -->
+        <div class="unit-block">
+          <ion-label>From</ion-label>
+          <div class="input-row">
+            <ion-input type="number" [(ngModel)]="inputValue" (ionInput)="convert(true)" placeholder="0"></ion-input>
+            <ion-select [(ngModel)]="fromUnit" (ionChange)="convert(true)" interface="popover">
+              <ion-select-option *ngFor="let unit of selectedCategory.units" [value]="unit">
+                {{ unit }}
+              </ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+
+        <div class="swap-divider">
+          <div class="line"></div>
+          <div class="swap-icon">
+            <ion-icon [icon]="'swap-vertical-outline'"></ion-icon>
+          </div>
+
+          <div class="line"></div>
+        </div>
+
+        <!-- To Section -->
+        <div class="unit-block">
+          <ion-label>To</ion-label>
+          <div class="input-row">
+            <ion-input type="number" [(ngModel)]="outputValue" (ionInput)="convert(false)" placeholder="0"></ion-input>
+            <ion-select [(ngModel)]="toUnit" (ionChange)="convert(true)" interface="popover">
+              <ion-select-option *ngFor="let unit of selectedCategory.units" [value]="unit">
+                {{ unit }}
+              </ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Info Section -->
+    <div class="info-footer">
+      <p>Powered by mathjs engine</p>
+    </div>
+  </div>
+</ion-content>
